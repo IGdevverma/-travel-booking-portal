@@ -1,0 +1,44 @@
+.booking-section{
+
+    padding: 120px 0;
+
+    background: #f5f5f5;
+
+    min-height: 100vh;
+}
+
+.booking-card{
+
+    max-width: 600px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.booking-card h2{
+
+    font-weight: bold;
+}
+
+.form-control{
+
+    height: 55px;
+
+    border-radius: 10px;
+}
+
+.btn-primary{
+
+    height: 55px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+}

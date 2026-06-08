@@ -1,0 +1,521 @@
+<!-- HOME PAGE -->
+
+<div class="mmt-home">
+
+  <div class="hero-overlay">
+
+    <div class="container-fluid px-5">
+
+      <!-- NAVBAR -->
+
+      <div class="top-navbar">
+
+        <div class="logo">
+          TravelGo
+        </div>
+
+        <div class="nav-links">
+
+          <a href="#">Flights</a>
+
+          <a href="#">Hotels</a>
+
+          <a href="#">Holidays</a>
+
+          <a href="#">Trains</a>
+
+          <a href="#">Buses</a>
+
+        </div>
+
+        <button 
+         class="login-btn"
+         routerLink="/login"
+         >
+          Login
+        </button>
+
+      </div>
+
+      <!-- HERO TEXT -->
+
+      <div class="hero-text">
+
+        <h1>
+          Explore The World With Ease
+        </h1>
+
+        <p>
+          Book flights, hotels and holiday packages at best prices
+        </p>
+
+      </div>
+
+      <!-- SEARCH WRAPPER -->
+
+      <div class="search-box">
+
+        <!-- TOP OPTIONS -->
+
+        <div class="trip-options">
+        
+          <label [class.active]="tripType === 'oneway'">
+        
+            <input 
+            type="radio" 
+            name="trip" 
+            value="oneway" 
+            [(ngModel)]="tripType"
+            (change)="onTripTypeChange()">
+        
+            One Way
+        
+          </label>
+        
+          <label [class.active]="tripType === 'roundtrip'">
+        
+            <input 
+            type="radio" 
+            name="trip" 
+            value="roundtrip" 
+            [(ngModel)]="tripType"
+            (change)="onTripTypeChange()">
+        
+            Round Trip
+        
+          </label>
+        
+          <label [class.active]="tripType === 'multicity'">
+        
+            <input 
+            type="radio" 
+            name="trip" 
+            value="multicity" 
+            [(ngModel)]="tripType"
+            (change)="onTripTypeChange()">
+        
+            Multi City
+        
+          </label>
+        
+        </div>
+
+        <!-- SEARCH MAIN -->
+
+        <div class="mmt-search-box">
+
+          <!-- FROM -->
+
+          <div class="mmt-item from-box">
+
+            <div class="mmt-label">
+              From
+            </div>
+
+            <!-- INPUT -->
+
+            <div class="input-wrapper">
+
+              <span class="search-icon">
+                🔍
+              </span>
+
+              <input
+                type="text"
+                class="mmt-city-input small-input"
+                placeholder="From"
+                [(ngModel)]="fromSearch"
+                (focus)="showFromSuggestions = true; showToSuggestions = false"
+                (input)="filterFromCities()"
+              >
+
+            </div>
+
+            <!-- SELECTED CITY -->
+
+            <div class="selected-city" *ngIf="fromSearch">
+
+              {{fromSearch}}
+
+            </div>
+
+            <!-- AIRPORT -->
+
+            <div class="mmt-airport">
+
+              DEL, Indira Gandhi International Airport
+
+            </div>
+
+            <!-- BIG POPUP -->
+
+            <div
+              class="mmt-suggestion-box"
+              *ngIf="showFromSuggestions"
+            >
+
+              <div class="suggestion-title">
+
+                Popular Destinations
+
+              </div>
+
+              <div class="destination-tags">
+
+                <div
+                  class="tag"
+                  *ngFor="let city of filteredFromCities"
+                  (click)="selectFromCity(city)"
+                >
+
+                  {{city}}
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- SWAP -->
+
+          <div class="swap-btn" 
+            (click)="swapCities()">
+            ⇄
+          </div>
+
+          <!-- TO -->
+
+          <div class="mmt-item">
+
+            <div class="mmt-label">
+              To
+            </div>
+
+            <!-- INPUT -->
+
+            <div class="input-wrapper">
+
+              <span class="search-icon">
+                🔍
+              </span>
+
+              <input
+                type="text"
+                class="mmt-city-input small-input"
+                placeholder="To"
+                [(ngModel)]="toSearch"
+                (focus)="showToSuggestions = true; showFromSuggestions = false"
+                (input)="filterToCities()"
+              >
+
+            </div>
+
+            <!-- SELECTED CITY -->
+
+            <div class="selected-city" *ngIf="toSearch">
+
+              {{toSearch}}
+
+            </div>
+
+            <!-- AIRPORT -->
+
+            <div class="mmt-airport">
+
+              BOM, Chhatrapati Shivaji International Airport
+
+            </div>
+
+            <!-- BIG POPUP -->
+
+            <div
+              class="mmt-suggestion-box"
+              *ngIf="showToSuggestions"
+            >
+
+              <div class="suggestion-title">
+
+                Popular Destinations
+
+              </div>
+
+              <!-- VISA FREE -->
+
+              <div class="popup-section">
+
+                <h3>
+                  Visa-Free/Visa-on-Arrival Destinations
+                </h3>
+
+                <div class="destination-tags">
+
+                  <div
+                    class="tag"
+                    *ngFor="let city of visaFreeDestinations"
+                    (click)="selectToCity(city)"
+                  >
+
+                    {{city}}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- EVISA -->
+
+              <div class="popup-section">
+
+                <h3>
+                  E-Visa Destinations
+                </h3>
+
+                <div class="destination-tags">
+
+                  <div
+                    class="tag"
+                    *ngFor="let city of eVisaDestinations"
+                    (click)="selectToCity(city)"
+                  >
+
+                    {{city}}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- POPULAR INDIA -->
+
+              <div class="popup-section">
+
+                <h3>
+                  Popular Indian Cities
+                </h3>
+
+                <div class="destination-tags">
+
+                  <div
+                    class="tag"
+                    *ngFor="let city of popularIndianCities"
+                    (click)="selectToCity(city)"
+                  >
+
+                    {{city}}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- DEPARTURE -->
+
+          <div class="mmt-item small-box active-box">
+
+            <div class="mmt-label">
+              Departure
+            </div>
+
+            <input
+              type="date"
+              class="date-input"
+              [(ngModel)]="departureDate"
+              [min]="minDate"
+              
+            >
+
+          </div>
+
+          <!-- RETURN -->
+
+  <div class="mmt-item small-box active-box" 
+       *ngIf="tripType === 'roundtrip'">
+  
+    <div class="mmt-label">
+  
+      Return
+  
+    </div>
+  
+    <input type="date" 
+           class="date-input" 
+           [(ngModel)]="returnDate" 
+           [min]="departureDate || minDate">
+  
+  </div>
+
+          <!-- TRAVELLERS -->
+
+          <div
+            class="mmt-item traveller-box active-box"
+            (click)="showTravellerBox = !showTravellerBox"
+          >
+
+            <div class="mmt-label">
+              Travellers & Class
+            </div>
+
+            <div class="traveller-number">
+
+              {{travellers}}
+
+              <span>Traveller</span>
+
+            </div>
+
+            <div class="traveller-class">
+
+              Economy
+
+            </div>
+
+            <!-- DROPDOWN -->
+
+            <div
+              class="traveller-dropdown"
+              *ngIf="showTravellerBox"
+            >
+
+              <button (click)="decreaseTraveller()">
+                -
+              </button>
+
+              <span>
+                {{travellers}}
+              </span>
+
+              <button (click)="increaseTraveller()">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SEARCH BUTTON -->
+
+        <button
+          class="mmt-search-btn"
+          (click)="searchFlights()"
+        >
+
+          SEARCH
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- POPULAR DESTINATIONS -->
+
+<div class="destination-section">
+
+  <div class="container">
+
+    <h2 class="section-title">
+
+      Popular Destinations
+
+    </h2>
+
+    <div class="destination-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="destination-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
+        >
+
+        <div class="card-content">
+
+          <h3>
+            Goa
+          </h3>
+
+          <p>
+            Starting from ₹12,000
+          </p>
+
+          <button>
+            Explore
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="destination-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
+        >
+
+        <div class="card-content">
+
+          <h3>
+            Dubai
+          </h3>
+
+          <p>
+            Starting from ₹50,000
+          </p>
+
+          <button>
+            Explore
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="destination-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+        >
+
+        <div class="card-content">
+
+          <h3>
+            Manali
+          </h3>
+
+          <p>
+            Starting from ₹15,000
+          </p>
+
+          <button>
+            Explore
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

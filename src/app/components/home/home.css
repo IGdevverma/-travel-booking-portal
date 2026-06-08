@@ -1,0 +1,656 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f2f2;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.mmt-home {
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.55);
+    min-height: 100vh;
+    padding-bottom: 120px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+}
+
+.logo {
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.login-btn {
+    width: 120px;
+    height: 46px;
+    border: none;
+    border-radius: 30px;
+    background: #008cff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.hero-text {
+    text-align: center;
+    color: white;
+    margin-top: 80px;
+}
+
+.hero-text h1 {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 24px;
+}
+
+/* =========================
+   SEARCH WRAPPER
+========================= */
+
+.search-box {
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    margin-top: 60px;
+    position: relative;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.trip-options {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.trip-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.trip-options .active {
+    background: #e9f3ff;
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+/* =========================
+   SEARCH MAIN BOX
+========================= */
+
+.mmt-search-box {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    overflow: visible;
+    position: relative;
+    background: white;
+}
+
+/* =========================
+   ITEM
+========================= */
+
+.mmt-item {
+    flex: 1;
+    min-height: 170px;
+    padding: 22px 30px;
+    border-right: 1px solid #e6e6e6;
+    background: white;
+
+    position: relative;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.mmt-item:last-child {
+    border-right: none;
+}
+
+/* =========================
+   ACTIVE BOX
+========================= */
+
+.active-box {
+    cursor: pointer;
+}
+
+.active-box:hover {
+    background: #f5f9ff;
+}
+
+/* =========================
+   FROM BOX
+========================= */
+
+.from-box {
+    background: #edf5ff;
+    min-width: 300px;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.mmt-label {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 14px;
+}
+
+/* =========================
+   INPUT WRAPPER
+========================= */
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* SEARCH ICON */
+
+.search-icon {
+    font-size: 18px;
+    color: #666;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.mmt-city-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+}
+
+/* SMALL INPUT */
+
+.small-input {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #111;
+}
+
+/* SELECTED CITY */
+
+.selected-city {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111;
+    margin-top: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    max-width: 100%;
+}
+
+/* =========================
+   AIRPORT
+========================= */
+
+.mmt-airport {
+    margin-top: 12px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* =========================
+   SWAP BUTTON
+========================= */
+
+.swap-btn {
+    width: 64px;
+    height: 64px;
+
+    background: white;
+    border-radius: 50%;
+
+    position: absolute;
+    left: 42%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    z-index: 999;
+
+    color: #008cff;
+}
+
+/* =========================
+   DATE INPUT
+========================= */
+
+.date-input {
+    border: none;
+    outline: none;
+
+    font-size: 22px;
+    font-weight: 600;
+
+    color: #111;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* =========================
+   TRAVELLER
+========================= */
+
+.traveller-number {
+    font-size: 44px;
+    font-weight: 800;
+}
+
+.traveller-number span {
+    font-size: 22px;
+    font-weight: 500;
+    color: #111;
+}
+
+.traveller-class {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #555;
+}
+
+/* =========================
+   TRAVELLER DROPDOWN
+========================= */
+
+.traveller-dropdown {
+    position: absolute;
+    top: 105%;
+    left: 20px;
+
+    width: 180px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 99999;
+}
+
+.traveller-dropdown button {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #008cff;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.mmt-search-btn {
+    width: 300px;
+    height: 68px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: linear-gradient(to right, #53b2fe, #065af3);
+
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+
+    position: absolute;
+    left: 50%;
+    bottom: -34px;
+
+    transform: translateX(-50%);
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.35);
+}
+
+/* =========================
+   BIG MMT POPUP
+========================= */
+
+.mmt-suggestion-box {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    width: 700px;
+    max-height: 450px;
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+    z-index: 99999;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* TITLE */
+
+.suggestion-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #111;
+}
+
+/* TAG GRID */
+
+.destination-tags {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+/* TAG */
+
+.tag {
+
+    height: 54px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    background: #fff;
+
+    text-align: center;
+
+    padding: 0 10px;
+
+}
+
+/* HOVER */
+
+.tag:hover {
+
+    background: #edf5ff;
+
+    border-color: #008cff;
+
+    color: #008cff;
+
+}
+
+/* =========================
+   TO SUGGESTION BOX
+========================= */
+
+.suggestion-box {
+    position: absolute;
+
+    top: 105%;
+    left: 0;
+
+    width: 100%;
+
+    background: white;
+
+    border-radius: 14px;
+
+    margin-top: 10px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 99999;
+
+    overflow: hidden;
+}
+
+/* ITEM */
+
+.suggestion-item {
+    padding: 16px 20px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.suggestion-item:hover {
+    background: #f5f9ff;
+}
+
+/* =========================
+   DESTINATION SECTION
+========================= */
+
+.destination-section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 50px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card-content h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.card-content button {
+    width: 140px;
+    height: 48px;
+    border: none;
+    border-radius: 30px;
+    background: #008cff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1200px) {
+
+    .mmt-search-box {
+        flex-direction: column;
+    }
+
+    .mmt-item {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .swap-btn {
+        display: none;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .selected-city {
+        font-size: 42px;
+    }
+
+    .mmt-suggestion-box {
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+
+        width: 520px;
+
+        max-height: 520px;
+
+        overflow-y: auto;
+
+        background: white;
+
+        border-radius: 18px;
+
+        margin-top: 12px;
+
+        padding: 24px;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+        z-index: 99999;
+
+    }
+
+   
+    .popup-section {
+
+        margin-bottom: 30px;
+
+    }
+
+    .popup-section h3 {
+
+        font-size: 18px;
+
+        font-weight: 700;
+
+        margin-bottom: 18px;
+
+        color: #111;
+
+    }
+
+}

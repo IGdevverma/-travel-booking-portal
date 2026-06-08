@@ -1,0 +1,156 @@
+<section class="flight-search-page">
+
+  <div class="hero">
+    <h1>Book Domestic & International Flights</h1>
+    <p>Compare fares across airlines — the MakeMyTrip way.</p>
+  </div>
+
+  <form class="search-card" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+
+    <!-- TRIP TYPE -->
+    <mat-radio-group class="trip-type" formControlName="tripType" color="primary">
+      <mat-radio-button value="oneway">One Way</mat-radio-button>
+      <mat-radio-button value="roundtrip">Round Trip</mat-radio-button>
+    </mat-radio-group>
+
+    <div class="fields-row">
+
+      <!-- FROM -->
+      <div class="field field-city">
+        <label>From</label>
+        <input type="text"
+               placeholder="City or Airport"
+               matInput
+               formControlName="from"
+               [matAutocomplete]="fromAuto"
+               autocomplete="off">
+        <mat-autocomplete #fromAuto="matAutocomplete"
+                          [displayWith]="displayAirport"
+                          (optionSelected)="onAirportSelected($event)">
+          <mat-option *ngFor="let a of filteredFrom | async" [value]="a">
+            <div class="opt">
+              <span class="opt-city">{{ a.city }} <span class="opt-code">({{ a.code }})</span></span>
+              <span class="opt-name">{{ a.name }}, {{ a.country }}</span>
+            </div>
+          </mat-option>
+        </mat-autocomplete>
+        <small class="hint"
+               *ngIf="searchForm.get('from')?.touched && searchForm.get('from')?.errors?.['invalidAirport']">
+          Please select a city from the list.
+        </small>
+      </div>
+
+      <!-- SWAP -->
+      <button type="button" class="swap-btn" (click)="swapCities()" aria-label="Swap cities">
+        <mat-icon>swap_horiz</mat-icon>
+      </button>
+
+      <!-- TO -->
+      <div class="field field-city">
+        <label>To</label>
+        <input type="text"
+               placeholder="City or Airport"
+               matInput
+               formControlName="to"
+               [matAutocomplete]="toAuto"
+               autocomplete="off">
+        <mat-autocomplete #toAuto="matAutocomplete" [displayWith]="displayAirport">
+          <mat-option *ngFor="let a of filteredTo | async" [value]="a">
+            <div class="opt">
+              <span class="opt-city">{{ a.city }} <span class="opt-code">({{ a.code }})</span></span>
+              <span class="opt-name">{{ a.name }}, {{ a.country }}</span>
+            </div>
+          </mat-option>
+        </mat-autocomplete>
+        <small class="hint"
+               *ngIf="searchForm.get('to')?.touched && searchForm.get('to')?.errors?.['invalidAirport']">
+          Please select a city from the list.
+        </small>
+        <small class="hint"
+               *ngIf="searchForm.errors?.['sameCity'] && searchForm.get('to')?.touched">
+          From and To cannot be the same.
+        </small>
+      </div>
+
+      <!-- DEPARTURE -->
+      <div class="field field-date">
+        <label>Departure</label>
+        <input matInput
+               [matDatepicker]="depPicker"
+               [min]="today"
+               formControlName="departure"
+               readonly>
+        <mat-datepicker-toggle matIconSuffix [for]="depPicker"></mat-datepicker-toggle>
+        <mat-datepicker #depPicker></mat-datepicker>
+      </div>
+
+      <!-- RETURN -->
+      <div class="field field-date" [class.disabled]="searchForm.value.tripType === 'oneway'">
+        <label>Return</label>
+        <input matInput
+               [matDatepicker]="retPicker"
+               [min]="searchForm.value.departure || today"
+               formControlName="returnDate"
+               [placeholder]="searchForm.value.tripType === 'oneway' ? 'Tap to add a return date' : ''"
+               readonly>
+        <mat-datepicker-toggle matIconSuffix [for]="retPicker"
+                               [disabled]="searchForm.value.tripType === 'oneway'"></mat-datepicker-toggle>
+        <mat-datepicker #retPicker></mat-datepicker>
+        <small class="hint" *ngIf="searchForm.errors?.['returnBeforeDeparture']">
+          Return date must be on or after departure.
+        </small>
+      </div>
+
+      <!-- TRAVELLERS & CLASS -->
+      <div class="field field-travellers">
+        <label>Travellers & Class</label>
+        <button type="button" class="travellers-btn" [matMenuTriggerFor]="travMenu">
+          <span class="t-count">{{ totalTravellers() }}</span>
+          <span class="t-label">{{ travellerSummary() }}</span>
+          <mat-icon>expand_more</mat-icon>
+        </button>
+
+        <mat-menu #travMenu="matMenu" xPosition="before" class="trav-menu-panel">
+          <div class="trav-popup" (click)="$event.stopPropagation()">
+            <div class="trav-row" *ngFor="let row of travellerRows">
+              <div class="trav-text">
+                <div class="trav-title">{{ row.title }}</div>
+                <div class="trav-sub">{{ row.sub }}</div>
+              </div>
+              <div class="trav-counter">
+                <button type="button" (click)="changeCount(row.key, -1)"
+                        [disabled]="searchForm.value[row.key] <= row.min">−</button>
+                <span>{{ searchForm.value[row.key] }}</span>
+                <button type="button" (click)="changeCount(row.key, 1)"
+                        [disabled]="searchForm.value[row.key] >= row.max">+</button>
+              </div>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="trav-class">
+              <div class="trav-title">Travel Class</div>
+              <div class="class-chips">
+                <button type="button"
+                        *ngFor="let c of classes"
+                        class="chip"
+                        [class.active]="searchForm.value.travelClass === c"
+                        (click)="searchForm.patchValue({ travelClass: c })">
+                  {{ c }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </mat-menu>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="search-btn" [disabled]="searchForm.invalid">
+        SEARCH
+      </button>
+    </div>
+
+  </form>
+</section>

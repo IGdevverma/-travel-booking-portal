@@ -1,0 +1,88 @@
+<div class="booking-section">
+
+  <div class="container">
+
+    <div class="booking-card">
+
+      <h2 class="text-center mb-4">
+        Travel Booking Form
+      </h2>
+
+      <!-- Full Name -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="bookingData.fullName"
+        >
+
+      </div>
+
+      <!-- Destination -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Destination
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="bookingData.destination"
+        >
+
+      </div>
+
+      <!-- Persons -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Number of Persons
+        </label>
+
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="bookingData.persons"
+        >
+
+      </div>
+
+      <!-- Date -->
+
+      <div class="mb-4">
+
+        <label class="form-label">
+          Travel Date
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="bookingData.date"
+        >
+
+      </div>
+
+      <!-- Button -->
+
+      <button
+        class="btn btn-primary w-100"
+        (click)="submitBooking()"
+      >
+        Submit Booking
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
