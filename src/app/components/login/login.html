@@ -56,10 +56,12 @@
 
         <div class="password-wrapper">
 
-          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Enter your password">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Enter your password" />
 
           <span class="eye-icon" (click)="showPassword = !showPassword">
-            👁️
+
+            👁
+
           </span>
 
         </div>
@@ -87,8 +89,12 @@
 
       <!-- BUTTON -->
 
-      <button class="login-submit-btn" (click)="login()">
-        Login
+      <button 
+       class="login-submit-btn" 
+       (click)="login()"
+       [disabled]="isLoading"
+      >
+         {{ isLoading ? 'Logging in...' : 'Login' }}
       </button>
 
       <!-- DIVIDER -->

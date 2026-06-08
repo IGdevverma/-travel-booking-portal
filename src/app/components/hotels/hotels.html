@@ -1,0 +1,283 @@
+<div class="hotels-page">
+
+    <div class="hotel-search-card">
+
+        <!-- STAY TYPE -->
+
+        <div class="stay-options">
+
+            <label [class.active]="stayType === 'overnight'">
+
+                <input type="radio" name="stayType" value="overnight" [(ngModel)]="stayType">
+
+                Overnight Stays
+
+            </label>
+
+            <label [class.active]="stayType === 'dayuse'">
+
+                <input type="radio" name="stayType" value="dayuse" [(ngModel)]="stayType">
+
+                Day Use Stays
+
+            </label>
+
+        </div>
+
+        <!-- DESTINATION -->
+
+        <div class="destination-row">
+
+            <div class="search-item destination-box">
+
+                <div class="label">
+                    Destination / Property
+                </div>
+
+                <input type="text" placeholder="Enter destination or property" [(ngModel)]="destination"
+                    (focus)="showSuggestions = true" (input)="filterDestinations()">
+
+                <!-- Suggestions -->
+                <div class="suggestions" *ngIf="showSuggestions">
+
+                    <!-- INDIA -->
+
+                    <div class="suggestion-section">
+
+                        <h4 class="section-title">
+
+                            Destinations in India
+
+                        </h4>
+
+                        <div class="suggestion-item" *ngFor="let city of filteredIndianDestinations"
+                            (click)="selectDestination(city)">
+
+                            <img [src]="city.image" class="city-image" alt="{{ city.name }}">
+
+                            <div class="city-info">
+
+                                <div class="city-name">
+
+                                    {{ city.name }}
+
+                                    <span class="hotel-count">
+
+                                        ({{ city.count }})
+
+                                    </span>
+
+                                </div>
+
+                                <div class="city-subtitle">
+
+                                    {{ city.subtitle }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- INTERNATIONAL -->
+
+                    <div class="suggestion-section">
+
+                        <h4 class="section-title">
+
+                            International Destinations
+
+                        </h4>
+
+                        <div class="suggestion-item" *ngFor="let city of filteredInternationalDestinations"
+                            (click)="selectDestination(city)">
+
+                            <img [src]="city.image" class="city-image" alt="{{ city.name }}">
+
+                            <div class="city-info">
+
+                                <div class="city-name">
+
+                                    {{ city.name }}
+
+                                    <span class="hotel-count">
+
+                                        ({{ city.count }})
+
+                                    </span>
+
+                                </div>
+
+                                <div class="city-subtitle">
+
+                                    {{ city.subtitle }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div> <!-- destination-box -->
+        </div> <!-- destination-row -->
+        <!-- CHECK-IN / CHECK-OUT / GUESTS -->
+
+        <div class="details-row">
+
+            <!-- CHECK-IN -->
+
+            <div class="search-item">
+
+                <div class="label">
+
+                    Check-In
+
+                </div>
+
+                <input type="date" [min]="minDate" [(ngModel)]="checkIn" (change)="onCheckInChange()">
+
+            </div>
+
+            <!-- CHECK-OUT -->
+
+            <div class="search-item">
+
+                <div class="label">
+
+                    Check-Out
+
+                </div>
+
+                <input type="date" [min]="checkIn || minDate" [(ngModel)]="checkOut">
+
+            </div>
+
+            <!-- GUESTS -->
+
+            <div class="search-item guest-box" (click)="showGuestDropdown = !showGuestDropdown">
+
+                <div class="label">
+
+                    Guests & Rooms
+
+                </div>
+
+                <div class="guest-summary">
+
+                    {{ adults }} Adult(s),
+                    {{ rooms }} Room(s)
+
+                </div>
+
+                <!-- DROPDOWN -->
+
+                <div class="guest-dropdown" *ngIf="showGuestDropdown">
+
+                    <!-- Adults -->
+
+                    <div class="counter-row">
+
+                        <span>
+
+                            Adults
+
+                        </span>
+
+                        <div class="counter">
+
+                            <button (click)="decreaseAdults(); $event.stopPropagation()">
+
+                                −
+
+                            </button>
+
+                            <span>
+
+                                {{ adults }}
+
+                            </span>
+
+                            <button (click)="increaseAdults(); $event.stopPropagation()">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Rooms -->
+
+                    <div class="counter-row">
+
+                        <span>
+
+                            Rooms
+
+                        </span>
+
+                        <div class="counter">
+
+                            <button (click)="decreaseRooms(); $event.stopPropagation()">
+
+                                −
+
+                            </button>
+
+                            <span>
+
+                                {{ rooms }}
+
+                            </span>
+
+                            <button (click)="increaseRooms(); $event.stopPropagation()">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ADD FLIGHT -->
+
+        <div class="flight-option">
+
+            <label>
+
+                <input type="checkbox" [(ngModel)]="addFlight">
+
+                Add a flight and save more
+
+            </label>
+
+        </div>
+
+        <!-- SEARCH BUTTON -->
+
+        <div class="search-btn-wrapper">
+
+            <button class="hotel-search-btn" (click)="searchHotels()">
+
+                SEARCH
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

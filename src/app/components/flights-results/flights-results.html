@@ -12,17 +12,17 @@
     </div>
     <button class="modify-btn" (click)="modifySearch()">Modify Search</button>
   </div>
-  
+
   <div class="sort-bar" *ngIf="flights.length > 0">
-  
+
     <label>Sort By:</label>
-  
+
     <select (change)="sortFlights($event)">
       <option value="priceLow">Price Low to High</option>
       <option value="priceHigh">Price High to Low</option>
       <option value="departure">Departure Time</option>
     </select>
-  
+
   </div>
 
   <!-- EMPTY STATE -->
@@ -60,7 +60,9 @@
 
     <div class="price-section">
       <h2>{{ flight.price }}</h2>
-      <button class="book-btn">Book Now</button>
+      <button class="book-btn" (click)="bookFlight(flight)">
+        Book Now
+      </button>
     </div>
 
   </div>

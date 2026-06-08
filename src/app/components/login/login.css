@@ -336,9 +336,9 @@
 
     .password-wrapper {
 
-        position: relative;
+        position: relative !important;
 
-        width: 100%;
+        width: 100% !important;
 
     }
 
@@ -348,45 +348,29 @@
 
         height: 58px;
 
-        border: 1px solid #ddd;
-
-        border-radius: 14px;
-
         padding: 0 50px 0 18px;
-
-        font-size: 16px;
-
-        outline: none;
 
         box-sizing: border-box;
 
     }
 
-    .password-wrapper input:focus {
-
-        border-color: #008cff;
-
-        box-shadow: 0 0 0 4px rgba(0, 140, 255, 0.1);
-
-    }
-
     .eye-icon {
 
-        position: absolute;
+        position: absolute !important;
 
-        right: 18px;
+        right: 18px !important;
 
-        top: 50%;
+        top: 50% !important;
 
-        transform: translateY(-50%);
+        transform: translateY(-50%) !important;
 
-        cursor: pointer;
+        cursor: pointer !important;
 
-        font-size: 18px;
+        font-size: 18px !important;
 
-        user-select: none;
+        z-index: 10 !important;
 
-        color: #666;
+        color: #666 !important;
 
     }
 

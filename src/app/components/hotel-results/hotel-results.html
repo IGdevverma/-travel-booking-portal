@@ -1,0 +1,46 @@
+<div class="hotel-results-page">
+
+  <h1>Available Hotels 🏨</h1>
+
+  <div class="hotel-grid">
+
+    <div
+      class="hotel-card"
+      *ngFor="let hotel of hotels">
+
+      <img
+        [src]="hotel.image"
+        [alt]="hotel.name">
+
+      <div class="hotel-info">
+
+        <h2>
+          {{ hotel.name }}
+        </h2>
+
+        <p class="location">
+          📍 {{ hotel.location }}
+        </p>
+
+        <p class="rating">
+          ⭐ {{ hotel.rating }}/5
+        </p>
+
+        <p class="price">
+          {{ hotel.price }}
+        </p>
+
+        <button
+          (click)="bookHotel(hotel)">
+
+          Book Now
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

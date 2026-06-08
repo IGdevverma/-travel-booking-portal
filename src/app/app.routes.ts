@@ -5,6 +5,10 @@ import { Home } from './components/home/home';
 import { Packages } from './components/packages/packages';
 import { Booking } from './components/booking/booking';
 import { Login } from './components/login/login';
+import { MyBookingsComponent } from './components/my-bookings/my-bookings';
+import { HotelsComponent } from './components/hotels/hotels';
+import { HotelResultsComponent } from './components/hotel-results/hotel-results';
+
 
 export const routes: Routes = [
 
@@ -36,6 +40,22 @@ export const routes: Routes = [
   {
     path: 'flights-results',
     component: FlightsResultsComponent
+  },
+
+  {
+    path: 'my-bookings',
+    component: MyBookingsComponent
+  },
+
+  {
+    path: 'hotels',
+    component: HotelsComponent
+  },
+
+  {
+    path: 'hotel-results',
+
+    component: HotelResultsComponent
   }
 
 ];

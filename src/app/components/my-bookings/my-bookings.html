@@ -1,0 +1,113 @@
+<div class="bookings-page">
+
+  <h1>✈️ My Bookings</h1>
+
+  <!-- EMPTY STATE -->
+
+  <div *ngIf="bookings.length === 0" class="empty-state">
+
+    <h3>No Bookings Found</h3>
+
+    <p>
+      Your booked flights will appear here.
+    </p>
+
+  </div>
+
+  <!-- BOOKINGS LIST -->
+
+  <div
+    class="booking-card"
+    *ngFor="let booking of bookings; let i = index">
+
+    <!-- HEADER -->
+
+    <div class="booking-header">
+
+      <div>
+
+        <h2>{{ booking.airline }}</h2>
+
+        <p class="booking-id">
+
+          <strong>Booking ID:</strong>
+
+          {{ booking.bookingId || 'Not Available' }}
+
+        </p>
+
+      </div>
+
+      <span class="price">
+        {{ booking.price }}
+      </span>
+
+    </div>
+
+    <hr>
+
+    <!-- FLIGHT DETAILS -->
+
+    <div class="booking-details">
+
+      <p>
+        <strong>Route:</strong>
+        {{ booking.from }} → {{ booking.to }}
+      </p>
+
+      <p>
+        <strong>Departure:</strong>
+        {{ booking.departure }}
+      </p>
+
+      <p *ngIf="booking.bookingDate">
+        <strong>Booked On:</strong>
+        {{ booking.bookingDate }}
+      </p>
+
+      <p>
+        <strong>Passenger:</strong>
+        {{ booking.fullName }}
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        {{ booking.email }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ booking.phone }}
+      </p>
+
+      <p>
+        <strong>Travellers:</strong>
+        {{ booking.persons }}
+      </p>
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="booking-actions">
+
+      <button
+        class="ticket-btn"
+        (click)="downloadTicket(booking)">
+
+        Download Ticket
+
+      </button>
+      <button
+        class="cancel-btn"
+        (click)="cancelBooking(i)">
+
+        Cancel Booking
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

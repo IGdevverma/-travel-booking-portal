@@ -16,11 +16,11 @@
 
         <div class="nav-links">
 
-          <a href="#">Flights</a>
+          <a routerLink="/flights">Flights</a>
 
-          <a href="#">Hotels</a>
+          <a routerLink="/hotels">Hotels</a>
 
-          <a href="#">Holidays</a>
+          <a routerLink="/packages">Holidays</a>
 
           <a href="#">Trains</a>
 
@@ -28,10 +28,7 @@
 
         </div>
 
-        <button 
-         class="login-btn"
-         routerLink="/login"
-         >
+        <button class="login-btn" routerLink="/login">
           Login
         </button>
 
@@ -58,46 +55,31 @@
         <!-- TOP OPTIONS -->
 
         <div class="trip-options">
-        
+
           <label [class.active]="tripType === 'oneway'">
-        
-            <input 
-            type="radio" 
-            name="trip" 
-            value="oneway" 
-            [(ngModel)]="tripType"
-            (change)="onTripTypeChange()">
-        
+
+            <input type="radio" name="trip" value="oneway" [(ngModel)]="tripType" (change)="onTripTypeChange()">
+
             One Way
-        
+
           </label>
-        
+
           <label [class.active]="tripType === 'roundtrip'">
-        
-            <input 
-            type="radio" 
-            name="trip" 
-            value="roundtrip" 
-            [(ngModel)]="tripType"
-            (change)="onTripTypeChange()">
-        
+
+            <input type="radio" name="trip" value="roundtrip" [(ngModel)]="tripType" (change)="onTripTypeChange()">
+
             Round Trip
-        
+
           </label>
-        
+
           <label [class.active]="tripType === 'multicity'">
-        
-            <input 
-            type="radio" 
-            name="trip" 
-            value="multicity" 
-            [(ngModel)]="tripType"
-            (change)="onTripTypeChange()">
-        
+
+            <input type="radio" name="trip" value="multicity" [(ngModel)]="tripType" (change)="onTripTypeChange()">
+
             Multi City
-        
+
           </label>
-        
+
         </div>
 
         <!-- SEARCH MAIN -->
@@ -120,14 +102,8 @@
                 🔍
               </span>
 
-              <input
-                type="text"
-                class="mmt-city-input small-input"
-                placeholder="From"
-                [(ngModel)]="fromSearch"
-                (focus)="showFromSuggestions = true; showToSuggestions = false"
-                (input)="filterFromCities()"
-              >
+              <input type="text" class="mmt-city-input small-input" placeholder="From" [(ngModel)]="fromSearch"
+                (focus)="showFromSuggestions = true; showToSuggestions = false" (input)="filterFromCities()">
 
             </div>
 
@@ -149,10 +125,7 @@
 
             <!-- BIG POPUP -->
 
-            <div
-              class="mmt-suggestion-box"
-              *ngIf="showFromSuggestions"
-            >
+            <div class="mmt-suggestion-box" *ngIf="showFromSuggestions">
 
               <div class="suggestion-title">
 
@@ -162,11 +135,7 @@
 
               <div class="destination-tags">
 
-                <div
-                  class="tag"
-                  *ngFor="let city of filteredFromCities"
-                  (click)="selectFromCity(city)"
-                >
+                <div class="tag" *ngFor="let city of filteredFromCities" (click)="selectFromCity(city)">
 
                   {{city}}
 
@@ -180,8 +149,7 @@
 
           <!-- SWAP -->
 
-          <div class="swap-btn" 
-            (click)="swapCities()">
+          <div class="swap-btn" (click)="swapCities()">
             ⇄
           </div>
 
@@ -201,14 +169,8 @@
                 🔍
               </span>
 
-              <input
-                type="text"
-                class="mmt-city-input small-input"
-                placeholder="To"
-                [(ngModel)]="toSearch"
-                (focus)="showToSuggestions = true; showFromSuggestions = false"
-                (input)="filterToCities()"
-              >
+              <input type="text" class="mmt-city-input small-input" placeholder="To" [(ngModel)]="toSearch"
+                (focus)="showToSuggestions = true; showFromSuggestions = false" (input)="filterToCities()">
 
             </div>
 
@@ -230,10 +192,7 @@
 
             <!-- BIG POPUP -->
 
-            <div
-              class="mmt-suggestion-box"
-              *ngIf="showToSuggestions"
-            >
+            <div class="mmt-suggestion-box" *ngIf="showToSuggestions">
 
               <div class="suggestion-title">
 
@@ -251,11 +210,7 @@
 
                 <div class="destination-tags">
 
-                  <div
-                    class="tag"
-                    *ngFor="let city of visaFreeDestinations"
-                    (click)="selectToCity(city)"
-                  >
+                  <div class="tag" *ngFor="let city of visaFreeDestinations" (click)="selectToCity(city)">
 
                     {{city}}
 
@@ -275,11 +230,7 @@
 
                 <div class="destination-tags">
 
-                  <div
-                    class="tag"
-                    *ngFor="let city of eVisaDestinations"
-                    (click)="selectToCity(city)"
-                  >
+                  <div class="tag" *ngFor="let city of eVisaDestinations" (click)="selectToCity(city)">
 
                     {{city}}
 
@@ -299,11 +250,7 @@
 
                 <div class="destination-tags">
 
-                  <div
-                    class="tag"
-                    *ngFor="let city of popularIndianCities"
-                    (click)="selectToCity(city)"
-                  >
+                  <div class="tag" *ngFor="let city of popularIndianCities" (click)="selectToCity(city)">
 
                     {{city}}
 
@@ -325,40 +272,27 @@
               Departure
             </div>
 
-            <input
-              type="date"
-              class="date-input"
-              [(ngModel)]="departureDate"
-              [min]="minDate"
-              
-            >
+            <input type="date" class="date-input" [(ngModel)]="departureDate" [min]="minDate">
 
           </div>
 
           <!-- RETURN -->
 
-  <div class="mmt-item small-box active-box" 
-       *ngIf="tripType === 'roundtrip'">
-  
-    <div class="mmt-label">
-  
-      Return
-  
-    </div>
-  
-    <input type="date" 
-           class="date-input" 
-           [(ngModel)]="returnDate" 
-           [min]="departureDate || minDate">
-  
-  </div>
+          <div class="mmt-item small-box active-box" *ngIf="tripType === 'roundtrip'">
+
+            <div class="mmt-label">
+
+              Return
+
+            </div>
+
+            <input type="date" class="date-input" [(ngModel)]="returnDate" [min]="departureDate || minDate">
+
+          </div>
 
           <!-- TRAVELLERS -->
 
-          <div
-            class="mmt-item traveller-box active-box"
-            (click)="showTravellerBox = !showTravellerBox"
-          >
+          <div class="mmt-item traveller-box active-box" (click)="showTravellerBox = !showTravellerBox">
 
             <div class="mmt-label">
               Travellers & Class
@@ -380,10 +314,7 @@
 
             <!-- DROPDOWN -->
 
-            <div
-              class="traveller-dropdown"
-              *ngIf="showTravellerBox"
-            >
+            <div class="traveller-dropdown" *ngIf="showTravellerBox">
 
               <button (click)="decreaseTraveller()">
                 -
@@ -405,10 +336,7 @@
 
         <!-- SEARCH BUTTON -->
 
-        <button
-          class="mmt-search-btn"
-          (click)="searchFlights()"
-        >
+        <button class="mmt-search-btn" (click)="searchFlights()">
 
           SEARCH
 
@@ -440,9 +368,7 @@
 
       <div class="destination-card">
 
-        <img
-          src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
-        >
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2">
 
         <div class="card-content">
 
@@ -466,9 +392,7 @@
 
       <div class="destination-card">
 
-        <img
-          src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
-        >
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
 
         <div class="card-content">
 
@@ -492,9 +416,7 @@
 
       <div class="destination-card">
 
-        <img
-          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
-        >
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
 
         <div class="card-content">
 
